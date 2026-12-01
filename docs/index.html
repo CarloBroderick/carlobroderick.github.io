@@ -185,6 +185,8 @@
   .talk-feature { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 32px; align-items: center; }
   .talk-feature h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.2; margin: 0 0 18px; }
   .talk-feature img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: var(--shadow-sm); }
+  .talk-recording { margin-top: 28px; }
+  .talk-recording video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #111; border-radius: 12px; }
   .talk-feature .talk-meta { color: var(--muted); font-size: .9rem; }
   @media (max-width: 650px) { .talk-feature { grid-template-columns: 1fr; } }
 
@@ -656,6 +658,14 @@
         <img src="talks/Carlo-Broderick-NCEAS-Roundtable-Flyer-2026-11-18.png" alt="NCEAS Monthly Roundtable flyer: Cognitive Abundance and Scientific Agency, presented by Carlo Broderick on November 18, 2026" loading="lazy" width="1545" height="1999">
       </a>
     </article>
+    <div class="talk-recording">
+      <h3>Watch the recording</h3>
+      <video controls playsinline preload="metadata" aria-label="Recording of Cognitive Abundance and Scientific Agency, November 18, 2026">
+        <source src="talks/Carlo-Broderick-NCEAS-Roundtable-2026-11-18.mp4" type="video/mp4">
+        Your browser does not support embedded video. Use the recording link below.
+      </video>
+      <p><a href="talks/Carlo-Broderick-NCEAS-Roundtable-2026-11-18.mp4" target="_blank" rel="noopener">Open the full recording →</a> · 78 minutes · MP4</p>
+    </div>
   </section>
 
   <section id="experience">
