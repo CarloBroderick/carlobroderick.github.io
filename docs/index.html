@@ -181,6 +181,13 @@
   .card .more { display: none; border: 0; background: none; padding: 0 0 10px; font: inherit; font-size: .86rem; font-weight: 600; color: var(--muted); cursor: pointer; text-align: left; }
   .card .go a:hover { text-decoration: underline; }
 
+  /* ---------- talks ---------- */
+  .talk-feature { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+  .talk-feature h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.2; margin: 0 0 18px; }
+  .talk-feature img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: var(--shadow-sm); }
+  .talk-feature .talk-meta { color: var(--muted); font-size: .9rem; }
+  @media (max-width: 650px) { .talk-feature { grid-template-columns: 1fr; } }
+
   /* ---------- scenic route: time axis + tiles ---------- */
   .scenic { display: grid; grid-template-columns: 112px 1fr; gap: 28px; align-items: start; }
   .chart { position: relative; height: 560px; }
@@ -518,6 +525,7 @@
     <a class="name" href="./">Carlo Broderick</a>
     <ul>
       <li><a href="#work">Work</a></li>
+      <li><a href="#talks">Talks</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
     </ul>
@@ -630,6 +638,24 @@
       </article>
 
     </div>
+  </section>
+
+  <section id="talks" aria-labelledby="talks-title">
+    <p class="kicker">Talks &amp; presentations</p>
+    <h2 id="talks-title">Ideas I've shared</h2>
+    <article class="talk-feature" id="nceas-roundtable-2026">
+      <div>
+        <p class="talk-meta">NCEAS Monthly Roundtable · <time datetime="2026-11-18">November 18, 2026</time></p>
+        <h3>Cognitive Abundance and Scientific Agency</h3>
+        <p>What can AI actually do for a researcher today? I shared a live tour of how our team at NCEAS works with AI agents for coding and project management, and the harnesses that make them useful and reliable.</p>
+        <p>The talk covered harness engineering, context engineering, and our OpenClaw assistant for code, data pipelines and project tracking, along with reflections on cheap intelligence, trust in AI, and what it means for science and research institutions.</p>
+        <p class="talk-meta">UC Santa Barbara · NCEAS 3rd Floor Lounge &amp; Zoom</p>
+        <p><a href="talks/Carlo-Broderick-NCEAS-Roundtable-Flyer-2026-11-18.png" target="_blank" rel="noopener">View event flyer →</a></p>
+      </div>
+      <a href="talks/Carlo-Broderick-NCEAS-Roundtable-Flyer-2026-11-18.png" target="_blank" rel="noopener" aria-label="View the flyer for Cognitive Abundance and Scientific Agency">
+        <img src="talks/Carlo-Broderick-NCEAS-Roundtable-Flyer-2026-11-18.png" alt="NCEAS Monthly Roundtable flyer: Cognitive Abundance and Scientific Agency, presented by Carlo Broderick on November 18, 2026" loading="lazy" width="1545" height="1999">
+      </a>
+    </article>
   </section>
 
   <section id="experience">
