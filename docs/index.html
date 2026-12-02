@@ -190,6 +190,14 @@
   .talk-feature .talk-meta { color: var(--muted); font-size: .9rem; }
   @media (max-width: 650px) { .talk-feature { grid-template-columns: 1fr; } }
 
+  .activity-group { margin-top: 40px; }
+  .activity-log { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .activity-log li { border: 1px solid var(--line); border-radius: 12px; padding: 20px; background: var(--surface); min-width: 0; }
+  .activity-log h4 { margin: 6px 0 10px; font-size: 1.08rem; line-height: 1.4; }
+  .activity-log p { margin: 0; font-size: .92rem; }
+  .activity-log .activity-date { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+  @media (max-width: 650px) { .activity-log { grid-template-columns: 1fr; } }
+
   /* ---------- scenic route: time axis + tiles ---------- */
   .scenic { display: grid; grid-template-columns: 112px 1fr; gap: 28px; align-items: start; }
   .chart { position: relative; height: 560px; }
@@ -527,7 +535,7 @@
     <a class="name" href="./">Carlo Broderick</a>
     <ul>
       <li><a href="#work">Work</a></li>
-      <li><a href="#talks">Talks</a></li>
+      <li><a href="#talks">Teaching &amp; talks</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
     </ul>
@@ -643,8 +651,9 @@
   </section>
 
   <section id="talks" aria-labelledby="talks-title">
-    <p class="kicker">Talks &amp; presentations</p>
+    <p class="kicker">Teaching, talks &amp; outreach</p>
     <h2 id="talks-title">Ideas I've shared</h2>
+    <p class="section-intro">Presentations and community activities, from AI and satellite imagery to student and language-learning communities.</p>
     <article class="talk-feature" id="nceas-roundtable-2026">
       <div>
         <p class="talk-meta">NCEAS Monthly Roundtable · <time datetime="2026-11-18">November 18, 2026</time></p>
@@ -665,6 +674,67 @@
         Your browser does not support embedded video. Use the recording link below.
       </video>
       <p><a href="talks/Carlo-Broderick-NCEAS-Roundtable-2026-11-18.mp4" target="_blank" rel="noopener">Open the full recording →</a> · 78 minutes · MP4</p>
+    </div>
+
+    <div class="activity-group" id="past-presentations">
+      <h3>Earlier presentations</h3>
+      <ul class="activity-log">
+        <li>
+          <p class="activity-date"><time datetime="2025-01">January 2025</time></p>
+          <h4>CI presentation</h4>
+          <p><a href="https://wics-ucsb.github.io/" target="_blank" rel="noopener">Women in Computer Science · UC Santa Barbara</a></p>
+        </li>
+        <li>
+          <p class="activity-date"><time datetime="2024-08">August 2024</time></p>
+          <h4>AI presentation</h4>
+          <p><a href="https://www.nceas.ucsb.edu/" target="_blank" rel="noopener">NCEAS · UC Santa Barbara</a></p>
+        </li>
+        <li>
+          <p class="activity-date"><time datetime="2024-02">February 2024</time></p>
+          <h4>Machine learning &amp; satellite imagery presentation</h4>
+          <p><a href="https://santabarbararotary.com/" target="_blank" rel="noopener">Rotary Club of Santa Barbara</a></p>
+        </li>
+        <li>
+          <p class="activity-date"><time datetime="2023-09">September 2023</time></p>
+          <h4>AI presentation</h4>
+          <p><a href="https://wics-ucsb.github.io/" target="_blank" rel="noopener">Women in Computer Science · UC Santa Barbara</a></p>
+        </li>
+        <li>
+          <p class="activity-date"><time datetime="2023-09">September 2023</time></p>
+          <h4>MOSAIKS: machine learning &amp; satellite imagery</h4>
+          <p><a href="https://wics-ucsb.github.io/" target="_blank" rel="noopener">Women in Computer Science · UC Santa Barbara</a></p>
+        </li>
+        <li>
+          <p class="activity-date"><time datetime="2023-08">August 2023</time></p>
+          <h4>Prompt engineering presentation</h4>
+          <p><a href="https://www.nceas.ucsb.edu/" target="_blank" rel="noopener">NCEAS · UC Santa Barbara</a></p>
+        </li>
+        <li>
+          <p class="activity-date"><time datetime="2023-01">January 2023</time></p>
+          <h4>MOSAIKS: machine learning &amp; satellite imagery</h4>
+          <p><a href="https://datascienceucsb.org/" target="_blank" rel="noopener">Data Science at UCSB</a></p>
+        </li>
+      </ul>
+    </div>
+    <div class="activity-group" id="community-activities">
+      <h3>Community &amp; student engagement</h3>
+      <ul class="activity-log">
+        <li>
+          <p class="activity-date"><time datetime="2024-10">October 2024</time></p>
+          <h4>WiCS Welcome Dinner</h4>
+          <p><a href="https://wics-ucsb.github.io/" target="_blank" rel="noopener">Women in Computer Science · UC Santa Barbara</a></p>
+        </li>
+        <li>
+          <p class="activity-date"><time datetime="2023-10">October 2023</time></p>
+          <h4>WiCS Welcome Dinner</h4>
+          <p><a href="https://wics-ucsb.github.io/" target="_blank" rel="noopener">Women in Computer Science · UC Santa Barbara</a></p>
+        </li>
+        <li>
+          <p class="activity-date">Undated</p>
+          <h4>English Club</h4>
+          <p><a href="https://www.una.py/" target="_blank" rel="noopener">Universidad Nacional de Asunción</a></p>
+        </li>
+      </ul>
     </div>
   </section>
 
