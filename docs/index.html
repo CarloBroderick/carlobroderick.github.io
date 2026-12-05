@@ -182,13 +182,39 @@
   .card .go a:hover { text-decoration: underline; }
 
   /* ---------- talks ---------- */
-  .talk-feature { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 32px; align-items: center; }
-  .talk-feature h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.2; margin: 0 0 18px; }
-  .talk-feature img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: var(--shadow-sm); }
-  .talk-recording { margin-top: 28px; }
-  .talk-recording video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #111; border-radius: 12px; }
-  .talk-feature .talk-meta { color: var(--muted); font-size: .9rem; }
-  @media (max-width: 650px) { .talk-feature { grid-template-columns: 1fr; } }
+  .talk-feature { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.15fr) minmax(0, .58fr); gap: 28px; align-items: center;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; box-shadow: var(--shadow-sm); }
+  .talk-feature h3 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.2; margin: 0 0 14px; }
+  .talk-feature p { font-size: .95rem; }
+  .talk-feature .talk-text > :last-child { margin-bottom: 0; }
+  .talk-feature .talk-meta { color: var(--muted); font-size: .86rem; }
+  .talk-media { margin: 0; min-width: 0; }
+  .talk-media img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+  .talk-media figcaption { margin-top: 8px; font-size: .8rem; color: var(--muted); text-align: center; }
+  .talk-flyer a { display: block; transition: transform .2s ease; }
+  .talk-flyer a:hover { transform: translateY(-2px); }
+  .talk-thumb { position: relative; display: block; border-radius: 10px; overflow: hidden; background: #111; aspect-ratio: 16 / 9; box-shadow: var(--shadow-sm); }
+  .talk-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; transition: transform .3s ease, opacity .2s ease; }
+  .talk-thumb:hover img { transform: scale(1.03); opacity: .9; }
+  .talk-thumb:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .talk-play { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: rgba(20, 16, 12, .72); box-shadow: 0 2px 10px rgba(0, 0, 0, .3); transition: background .2s ease; }
+  .talk-play::after { content: ""; position: absolute; left: 21px; top: 16px; border-style: solid; border-width: 10px 0 10px 16px; border-color: transparent transparent transparent #fff; }
+  .talk-thumb:hover .talk-play { background: var(--accent); }
+  .talk-len { position: absolute; right: 8px; bottom: 8px; padding: 2px 7px; border-radius: 6px; background: rgba(20, 16, 12, .78); color: #fff; font-size: .72rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  @media (max-width: 900px) {
+    .talk-feature { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; }
+    .talk-feature .talk-text { grid-column: 1 / -1; }
+  }
+  @media (max-width: 650px) { .talk-feature { padding: 20px; gap: 20px; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); } }
+  .activity-log li.has-video { display: grid; grid-template-columns: minmax(0, 1fr) 148px; gap: 16px; align-items: center; }
+  .has-video .talk-play { transform: scale(.7); }
+  dialog.talk-player { border: 0; padding: 0; background: #111; border-radius: 14px; width: min(1100px, 94vw); max-width: none; overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+  dialog.talk-player::backdrop { background: rgba(20, 16, 12, .78); }
+  .talk-player video { display: block; width: 100%; max-height: 82vh; aspect-ratio: 16 / 9; background: #000; }
+  .talk-player-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; color: #f4efe6; font-size: .9rem; }
+  .talk-player-bar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .talk-player-bar button { flex: none; border: 1px solid rgba(255, 255, 255, .35); background: none; color: inherit; font: inherit; font-size: .85rem; border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+  .talk-player-bar button:hover { background: rgba(255, 255, 255, .12); }
 
   .activity-group { margin-top: 40px; }
   .activity-log { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -655,26 +681,28 @@
     <h2 id="talks-title">Ideas I've shared</h2>
     <p class="section-intro">Presentations and community activities, from AI and satellite imagery to student and language-learning communities.</p>
     <article class="talk-feature" id="nceas-roundtable-2026">
-      <div>
+      <div class="talk-text">
         <p class="talk-meta">NCEAS Monthly Roundtable · <time datetime="2026-11-18">November 18, 2026</time></p>
         <h3>Cognitive Abundance and Scientific Agency</h3>
         <p>What can AI actually do for a researcher today? I shared a live tour of how our team at NCEAS works with AI agents for coding and project management, and the harnesses that make them useful and reliable.</p>
         <p>The talk covered harness engineering, context engineering, and our OpenClaw assistant for code, data pipelines and project tracking, along with reflections on cheap intelligence, trust in AI, and what it means for science and research institutions.</p>
         <p class="talk-meta">UC Santa Barbara · NCEAS 3rd Floor Lounge &amp; Zoom</p>
-        <p><a href="talks/Carlo-Broderick-NCEAS-Roundtable-Flyer-2026-11-18.png" target="_blank" rel="noopener">View event flyer →</a></p>
       </div>
-      <a href="talks/Carlo-Broderick-NCEAS-Roundtable-Flyer-2026-11-18.png" target="_blank" rel="noopener" aria-label="View the flyer for Cognitive Abundance and Scientific Agency">
-        <img src="talks/Carlo-Broderick-NCEAS-Roundtable-Flyer-2026-11-18.png" alt="NCEAS Monthly Roundtable flyer: Cognitive Abundance and Scientific Agency, presented by Carlo Broderick on November 18, 2026" loading="lazy" width="1545" height="1999">
-      </a>
+      <figure class="talk-media">
+        <a class="talk-thumb" href="talks/Carlo-Broderick-NCEAS-Roundtable-2026-11-18.mp4" data-video-title="Cognitive Abundance and Scientific Agency" aria-label="Play the recording of Cognitive Abundance and Scientific Agency, 78 minutes">
+          <img src="talks/Carlo-Broderick-NCEAS-Roundtable-2026-11-18-thumb.jpg" alt="" loading="lazy" width="960" height="540">
+          <span class="talk-play" aria-hidden="true"></span>
+          <span class="talk-len">78 min</span>
+        </a>
+        <figcaption>Watch the recording</figcaption>
+      </figure>
+      <figure class="talk-media talk-flyer">
+        <a href="talks/Carlo-Broderick-NCEAS-Roundtable-Flyer-2026-11-18.png" target="_blank" rel="noopener" aria-label="View the flyer for Cognitive Abundance and Scientific Agency">
+          <img src="talks/Carlo-Broderick-NCEAS-Roundtable-Flyer-2026-11-18-small.png" alt="NCEAS Monthly Roundtable flyer: Cognitive Abundance and Scientific Agency, presented by Carlo Broderick on November 18, 2026" loading="lazy" width="541" height="700">
+        </a>
+        <figcaption>Event flyer</figcaption>
+      </figure>
     </article>
-    <div class="talk-recording">
-      <h3>Watch the recording</h3>
-      <video controls playsinline preload="metadata" aria-label="Recording of Cognitive Abundance and Scientific Agency, November 18, 2026">
-        <source src="talks/Carlo-Broderick-NCEAS-Roundtable-2026-11-18.mp4" type="video/mp4">
-        Your browser does not support embedded video. Use the recording link below.
-      </video>
-      <p><a href="talks/Carlo-Broderick-NCEAS-Roundtable-2026-11-18.mp4" target="_blank" rel="noopener">Open the full recording →</a> · 78 minutes · MP4</p>
-    </div>
 
     <div class="activity-group" id="past-presentations">
       <h3>Earlier presentations</h3>
@@ -684,17 +712,17 @@
           <h4>Conservation International presentation</h4>
           <p>Conservation International</p>
         </li>
-        <li id="wics-talk-2025">
-          <p class="activity-date"><time datetime="2025-01-13">January 13, 2025</time></p>
-          <h4>WiCS presentation</h4>
-          <p><a href="https://wics-ucsb.github.io/" target="_blank" rel="noopener">Women in Computer Science · UC Santa Barbara</a></p>
-          <div class="talk-recording">
-            <video controls playsinline preload="metadata" aria-label="WiCS presentation recording, January 13, 2025">
-              <source src="talks/Carlo-Broderick-WiCS-Talk-2025-01-13.mp4" type="video/mp4">
-              Your browser does not support embedded video. Use the recording link below.
-            </video>
-            <p><a href="talks/Carlo-Broderick-WiCS-Talk-2025-01-13.mp4" target="_blank" rel="noopener">Watch the full recording →</a> · 65 minutes · MP4</p>
+        <li id="wics-talk-2025" class="has-video">
+          <div>
+            <p class="activity-date"><time datetime="2025-01-13">January 13, 2025</time></p>
+            <h4>WiCS presentation</h4>
+            <p><a href="https://wics-ucsb.github.io/" target="_blank" rel="noopener">Women in Computer Science · UC Santa Barbara</a></p>
           </div>
+          <a class="talk-thumb" href="talks/Carlo-Broderick-WiCS-Talk-2025-01-13.mp4" data-video-title="WiCS presentation" aria-label="Play the WiCS presentation recording, 65 minutes">
+            <img src="talks/Carlo-Broderick-WiCS-Talk-2025-01-13-thumb.jpg" alt="" loading="lazy" width="960" height="540">
+            <span class="talk-play" aria-hidden="true"></span>
+            <span class="talk-len">65 min</span>
+          </a>
         </li>
         <li>
           <p class="activity-date"><time datetime="2024-08">August 2024</time></p>
@@ -1177,6 +1205,31 @@ document.querySelectorAll('.card').forEach(function (card) {
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
   draw();
+})();
+</script>
+<dialog class="talk-player" id="talkPlayer" aria-label="Talk recording">
+  <div class="talk-player-bar"><span id="talkPlayerTitle"></span><button type="button" id="talkPlayerClose">Close</button></div>
+  <video controls playsinline preload="none"></video>
+</dialog>
+<script>
+(function () {
+  var dlg = document.getElementById('talkPlayer');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  var vid = dlg.querySelector('video'), title = document.getElementById('talkPlayerTitle');
+  function stop() { vid.pause(); vid.removeAttribute('src'); vid.load(); }
+  document.querySelectorAll('a.talk-thumb').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      title.textContent = a.getAttribute('data-video-title') || '';
+      vid.src = a.getAttribute('href');
+      dlg.showModal();
+      var p = vid.play(); if (p && p.catch) p.catch(function () {});
+    });
+  });
+  document.getElementById('talkPlayerClose').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', stop);
 })();
 </script>
 <dialog class="peek" id="father" aria-label="Photo of Carlo">
